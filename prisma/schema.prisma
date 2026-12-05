@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String?
+  email         String?        @unique
+  password      String?
+  onboarded     Boolean        @default(false)
+  styleProfile  String?
+  clothingItems ClothingItem[]
+  outfits       Outfit[]
+  createdAt     DateTime       @default(now())
+}
+
+model ClothingItem {
+  id              String   @id @default(uuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  category        String
+  subcategory     String?
+  colors          String   // Storing JSON string or comma-separated values since Prisma SQLite doesn't natively support JSON arrays.
+  formality       String?
+  imageUrl        String
+  confidenceScore Float?
+  outfits         Outfit[] // Implicit many-to-many relation with Outfit
+  createdAt       DateTime @default(now())
+}
+
+model Outfit {
+  id           String         @id @default(uuid())
+  userId       String
+  user         User           @relation(fields: [userId], references: [id])
+  occasion     String?
+  stylistNotes String?
+  rating       Int?
+  items        ClothingItem[] // Implicit many-to-many relation with ClothingItem
+  createdAt    DateTime       @default(now())
+}

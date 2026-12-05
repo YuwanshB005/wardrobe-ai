@@ -1,0 +1,399 @@
+:root {
+  /* Bright Fashion Palette */
+  --bg-primary: #F9F6F0; /* Warm cream */
+  --bg-secondary: #ffffff;
+  --bg-cream: #FAF8F3;
+  --bg-lavender: #E8E2F4;
+  --bg-white: #ffffff;
+
+  /* Vibrant Accent Colors */
+  --accent-lime: #D4FF33;
+  --accent-lavender: #A891EA;
+  --accent-coral: #FF7E67;
+  --accent-dark: #242424;
+
+  /* Text */
+  --text-primary: #1A1A1A;
+  --text-light: #ffffff;
+  --text-secondary: #5A5A5A;
+  --text-muted: #9A9A9A;
+
+  /* Surfaces */
+  --card-bg: #ffffff;
+  --card-border: rgba(0, 0, 0, 0.04);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+  --card-shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.08);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-light);
+  font-family: var(--font-montserrat), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading), 'Playfair Display', serif;
+}
+
+/* ============================================
+   FLOATING PILL NAVBAR
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--bg-white);
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 0.75rem 0.75rem 2rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+  height: 72px;
+  width: auto;
+  max-width: 800px;
+}
+
+.navbar-brand {
+  font-family: var(--font-heading), 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.navbar-links a:hover {
+  color: var(--accent-lavender);
+}
+
+.navbar-links a.active {
+  background: var(--bg-cream);
+  color: var(--accent-dark);
+}
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-dark);
+  color: var(--bg-white);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.5rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+  height: 48px;
+}
+
+.nav-cta:hover {
+  background: var(--accent-lime);
+  color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SOLID CARD SURFACES (replaces glassmorphism)
+   ============================================ */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  color: var(--text-primary);
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card.no-hover:hover {
+  box-shadow: var(--card-shadow);
+  transform: none;
+}
+
+.card-dark {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  color: var(--text-light);
+}
+
+.card-lavender {
+  background: var(--bg-lavender);
+  border: 1px solid rgba(168, 145, 234, 0.15);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 0.75rem 1.75rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.25s ease;
+  font-family: 'Manrope', sans-serif;
+  text-decoration: none;
+}
+
+.btn-lime {
+  background: var(--accent-lime);
+  color: var(--accent-dark);
+  border-color: var(--accent-lime);
+}
+
+.btn-lime:hover {
+  background: var(--accent-lavender);
+  border-color: var(--accent-lavender);
+}
+
+.btn-dark {
+  background: var(--accent-dark);
+  color: var(--text-light);
+  border-color: var(--accent-dark);
+}
+
+.btn-dark:hover {
+  background: var(--accent-lavender);
+  border-color: var(--accent-lavender);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-dark);
+  border-color: var(--accent-dark);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent-lavender);
+  color: var(--accent-lavender);
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline-light:hover {
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.08);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.btn-sm {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+}
+
+/* ============================================
+   PILL / TAG CHIPS
+   ============================================ */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1.5px solid transparent;
+  font-family: 'Manrope', sans-serif;
+}
+
+.pill-default {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pill-default:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-light);
+}
+
+.pill-active {
+  background: var(--accent-lime);
+  color: var(--accent-dark);
+  border-color: var(--accent-lime);
+}
+
+.pill-lavender {
+  background: var(--bg-lavender);
+  color: #6c5ce7;
+  border-color: rgba(168, 145, 234, 0.2);
+}
+
+/* ============================================
+   SECTION BACKGROUNDS
+   ============================================ */
+.section-dark {
+  background: var(--bg-primary);
+  color: var(--text-light);
+}
+
+.section-cream {
+  background: var(--bg-cream);
+  color: var(--text-primary);
+}
+
+.section-lavender {
+  background: var(--bg-lavender);
+  color: var(--text-primary);
+}
+
+/* ============================================
+   INPUT FIELDS
+   ============================================ */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: 'Manrope', sans-serif;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-light {
+  background: var(--bg-white);
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  color: var(--text-primary);
+}
+
+.input-light::placeholder {
+  color: var(--text-muted);
+}
+
+.input-light:focus {
+  border-color: var(--accent-lavender);
+  box-shadow: 0 0 0 3px rgba(168, 145, 234, 0.15);
+}
+
+.input-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-light);
+}
+
+.input-dark::placeholder {
+  color: var(--text-muted);
+}
+
+.input-dark:focus {
+  border-color: var(--accent-lime);
+  box-shadow: 0 0 0 3px rgba(200, 255, 0, 0.1);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-delay-0 { animation-delay: 0s; opacity: 0; }
+.animate-delay-1 { animation-delay: 0.08s; opacity: 0; }
+.animate-delay-2 { animation-delay: 0.16s; opacity: 0; }
+.animate-delay-3 { animation-delay: 0.24s; opacity: 0; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Light sections need dark scrollbar */
+.section-cream ::-webkit-scrollbar-thumb,
+.section-lavender ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+}
