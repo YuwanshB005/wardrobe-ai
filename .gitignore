@@ -38,3 +38,6 @@ next-env.d.ts
 
 /src/generated/prisma
 prisma/dev.db
+
+# local runtime
+/.wardrobe-ai/

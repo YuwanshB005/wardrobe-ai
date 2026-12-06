@@ -2,39 +2,33 @@
 
 A wardrobe management and outfit planning app maintained by [YuwanshB005](https://github.com/YuwanshB005).
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Run locally
 
-## Getting Started
-
-First, run the development server:
+Install Docker and Node.js 20 or newer. On macOS, the scripts also use the built-in `screen` command. From this directory, run:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+./start.sh
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The first start installs dependencies, creates a local PostgreSQL container, generates `DATABASE_URL` and `JWT_SECRET` in `.env.local`, and prepares the database. The script prints the local URL. If port 3000 is occupied, it selects the next available port.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To stop the app and its local database:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+./kill.sh
+```
 
-## Learn More
+The database container retains its data between runs. Local credentials, logs, and runtime files are ignored by Git.
 
-To learn more about Next.js, take a look at the following resources:
+## API credentials
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The homepage and account features run with the generated local database and JWT secret. To use clothing uploads and AI features, add these values to `.env.local` after running `./start.sh` once:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```dotenv
+GEMINI_API_KEY="your_google_ai_studio_key"
+CLOUDINARY_CLOUD_NAME="your_cloud_name"
+CLOUDINARY_API_KEY="your_cloudinary_api_key"
+CLOUDINARY_API_SECRET="your_cloudinary_api_secret"
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Get the Gemini key from [Google AI Studio](https://aistudio.google.com/apikey). Get the Cloudinary cloud name and API key/secret from [Cloudinary Console Settings → API Keys](https://cloudinary.com/documentation/developer_onboarding_faq_find_credentials). Restart the app with `./kill.sh` followed by `./start.sh` after adding credentials. Keep `.env.local` private.
